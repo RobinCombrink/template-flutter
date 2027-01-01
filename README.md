@@ -2,13 +2,13 @@
 
 Template for a new Flutter repo: enforced from the first commit. Conventional Commits
 linting, full-history secret scanning, semantic releases, Dependabot propagation with
-update-type-gated auto-merge, strict analyzer modes, and lefthook hooks pulled from the
-central dotfiles repo.
+update-type-gated auto-merge, and strict analyzer modes. The commit checks come from the
+git config the dotfiles repo links, so nothing is installed in a clone.
 
 ## After creating a repo from this template
 
 1. `flutter create .` (keep this `analysis_options.yaml`), replace this README.
-2. Install hooks: `lefthook install`.
+2. Declare the package in a `gate.json` at the root: `{ "dart_packages": ["."] }`.
 3. Apply the merge policy and ruleset:
 
    ```sh
@@ -30,5 +30,4 @@ For a private repo, disable the SARIF upload in `.github/workflows/gitleaks.yml`
 - `.github/fleet-ruleset.json` — ruleset for `main`: linear history, required checks,
   no deletion/force-push; repo admins bypass.
 - `analysis_options.yaml` — strict casts/inference/raw-types; `avoid_catching_errors`.
-- `lefthook.yml` — commit-msg + Flutter stack jobs from the central dotfiles repo.
 - `CLAUDE.md` — imports the shared Flutter stack conventions.
