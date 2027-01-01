@@ -30,4 +30,3 @@ For a private repo, disable the SARIF upload in `.github/workflows/gitleaks.yml`
 - `.github/fleet-ruleset.json` — ruleset for `main`: linear history, required checks,
   no deletion/force-push; repo admins bypass.
 - `analysis_options.yaml` — strict casts/inference/raw-types; `avoid_catching_errors`.
-- `CLAUDE.md` — imports the shared Flutter stack conventions.
